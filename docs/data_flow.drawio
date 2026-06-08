@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-06-08T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="dataflow" name="数据流转图">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;数据流转图 — 从采集到报告的完整数据流&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontColor=#1e3a5f;" vertex="1" parent="1">
+          <mxGeometry x="350" y="15" width="500" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Phase 1: Data Collection -->
+        <mxCell id="p1_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f7ff;strokeColor=#6c8ebf;strokeWidth=2;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="440" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_label" value="&lt;b&gt;Phase 1: 数据采集&lt;/b&gt;" style="text;html=1;align=left;fontSize=14;fontColor=#1e3a5f;" vertex="1" parent="1">
+          <mxGeometry x="50" y="65" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sys_nvme" value="/sys/class/nvme&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;控制器/命名空间/型号/序列号&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=11;size=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_nvme" value="nvme smart-log&lt;br&gt;nvme id-ctrl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="180" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_smartctl" value="smartctl -a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="240" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_lspci" value="lspci -vv" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_lsblk" value="lsblk -P" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="355" width="150" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- Parsers -->
+        <mxCell id="p_nvme" value="nvme_parser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="180" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_smart" value="smartctl_parser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="240" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_lspci" value="lspci_parser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="300" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pa1" style="strokeColor=#a0522d;" edge="1" source="cmd_nvme" target="p_nvme" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa2" style="strokeColor=#a0522d;" edge="1" source="cmd_smartctl" target="p_smart" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa3" style="strokeColor=#a0522d;" edge="1" source="cmd_lspci" target="p_lspci" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Phase 2: Analysis -->
+        <mxCell id="p2_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;strokeWidth=2;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="350" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_label" value="&lt;b&gt;Phase 2: 分析 &amp;amp; 执行&lt;/b&gt;" style="text;html=1;align=left;fontSize=14;fontColor=#2d6e2d;" vertex="1" parent="1">
+          <mxGeometry x="530" y="65" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="an_collector" value="&lt;b&gt;Collectors&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;collector_nvme.py&lt;br&gt;collector_smart.py&lt;br&gt;collector_pcie.py&lt;br&gt;→ 阈值判定 → Findings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="100" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_thresholds" value="&lt;b&gt;thresholds.yaml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;温度/寿命/错误&lt;br&gt;IOPS/带宽/延迟阈值&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;size=14;" vertex="1" parent="1">
+          <mxGeometry x="710" y="100" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_fio" value="&lt;b&gt;Fio Runner&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;安全路径检查&lt;br&gt;fio 命令构建与执行&lt;br&gt;fio_parser 解析结果&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="220" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_regression" value="&lt;b&gt;Analyzer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;回归分析&lt;br&gt;基线对比&lt;br&gt;delta % 计算&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="710" y="220" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_models" value="&lt;b&gt;TestResult / RunSummary&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;统一数据模型&lt;br&gt;name + kind + status&lt;br&gt;+ details + findings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="590" y="320" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pa4" style="strokeColor=#82b366;" edge="1" source="an_fio" target="an_regression" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa5" style="strokeColor=#82b366;" edge="1" source="an_regression" target="an_models" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa6" style="strokeColor=#82b366;" edge="1" source="an_collector" target="an_models" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Phase 3: Output -->
+        <mxCell id="p3_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f0ff;strokeColor=#9673a6;strokeWidth=2;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="910" y="60" width="440" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_label" value="&lt;b&gt;Phase 3: 报告输出&lt;/b&gt;" style="text;html=1;align=left;fontSize=14;fontColor=#6a3d7a;" vertex="1" parent="1">
+          <mxGeometry x="920" y="65" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out_reporter" value="&lt;b&gt;Reporter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;JSON 序列化&lt;br&gt;HTML 模板渲染&lt;br&gt;SVG 图表生成&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="100" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_json_f" value="&lt;b&gt;JSON 报告&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;discover.json&lt;br&gt;info_collect.json&lt;br&gt;fio_safe_perf.json&lt;br&gt;baselines/*.json&lt;br&gt;trend_report.json&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;size=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="210" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_html_f" value="&lt;b&gt;HTML 报告&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;discover.html&lt;br&gt;fio_safe_perf.html&lt;br&gt;scenario_dashboard.html&lt;br&gt;dashboard_details/*.html&lt;br&gt;内嵌 SVG 折线图&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;size=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="210" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out_dashboard" value="&lt;b&gt;Dashboard&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot; size=&quot;2&quot;&gt;场景总览&lt;br&gt;Risk Summary&lt;br&gt;Cause 聚类&lt;br&gt;Top Cause 分析&lt;br&gt;Sparkline 趋势小图&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="100" width="180" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pa7" style="strokeColor=#9673a6;" edge="1" source="out_reporter" target="out_json_f" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa8" style="strokeColor=#9673a6;" edge="1" source="out_reporter" target="out_html_f" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="pa9" style="strokeColor=#9673a6;" edge="1" source="out_reporter" target="out_dashboard" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Arrows between phases -->
+        <mxCell id="p1_to_p2" style="strokeColor=#333;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="200" as="sourcePoint"/>
+            <mxPoint x="540" y="150" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_to_p2_label" value="解析后数据" style="text;html=1;fontSize=10;fontColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="482" y="160" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_to_p3" style="strokeColor=#333;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="350" as="sourcePoint"/>
+            <mxPoint x="930" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_to_p3_label" value="TestResult" style="text;html=1;fontSize=10;fontColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="872" y="300" width="60" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Bottom: Baseline loop -->
+        <mxCell id="baseline_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff5f5;strokeColor=#b85450;strokeWidth=2;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="1310" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="baseline_label" value="&lt;b&gt;基线与回归循环&lt;/b&gt;" style="text;html=1;align=left;fontSize=14;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="50" y="435" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bl_run" value="run --execute&lt;br&gt;生成 run 报告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="470" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="bl_baseline" value="baseline-scenario&lt;br&gt;提取 metrics 生成基线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="470" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="bl_store" value="reports/baselines/&lt;br&gt;&lt;scenario&gt;.json" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;size=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="460" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bl_next_run" value="后续 run&lt;br&gt;自动加载同名基线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="470" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="bl_regression" value="analyze_regression&lt;br&gt;vs baseline 阈值判定" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="470" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="bl_result" value="pass / warn / fail&lt;br&gt;+ delta %" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="470" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ba1" style="strokeColor=#333;strokeWidth=2;" edge="1" source="bl_run" target="bl_baseline" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ba2" style="strokeColor=#333;strokeWidth=2;" edge="1" source="bl_baseline" target="bl_store" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ba3" style="strokeColor=#333;strokeWidth=2;" edge="1" source="bl_store" target="bl_next_run" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ba4" style="strokeColor=#333;strokeWidth=2;" edge="1" source="bl_next_run" target="bl_regression" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ba5" style="strokeColor=#333;strokeWidth=2;" edge="1" source="bl_regression" target="bl_result" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-06-08T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="overview" name="总体架构图">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;NVMe Safe Test Platform — 总体架构图&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontColor=#1e3a5f;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- CLI Entry Point -->
+        <mxCell id="cli" value="&lt;b&gt;CLI 入口&lt;/b&gt;&lt;br&gt;app/cli.py&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;argparse 子命令路由&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="570" y="80" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Commands -->
+        <mxCell id="cmd_discover" value="discover" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_collect" value="collect" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_run" value="run" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_baseline" value="baseline-*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_trend" value="trend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_dashboard" value="dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="cmd_report" value="report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="200" width="120" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows from CLI to commands -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_discover" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_collect" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_run" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_baseline" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_trend" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_dashboard" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="cli" target="cmd_report" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Core Layer -->
+        <mxCell id="core_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="1080" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_label" value="&lt;b&gt;Core 核心层&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#2d6e2d;" vertex="1" parent="1">
+          <mxGeometry x="70" y="295" width="120" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="core_config" value="&lt;b&gt;Config&lt;/b&gt;&lt;br&gt;config.py&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;PlatformConfig&lt;br&gt;ThresholdConfig&lt;br&gt;CaseConfig&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="325" width="160" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_executor" value="&lt;b&gt;SafeExecutor&lt;/b&gt;&lt;br&gt;executor.py&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;命令白名单&lt;br&gt;超时控制&lt;br&gt;dry-run 模式&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="325" width="160" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_safety" value="&lt;b&gt;Safety&lt;/b&gt;&lt;br&gt;safety.py&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;路径安全检查&lt;br&gt;块设备拒绝&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="460" y="325" width="160" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_models" value="&lt;b&gt;Models&lt;/b&gt;&lt;br&gt;models.py&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;CommandResult&lt;br&gt;TestResult&lt;br&gt;RunSummary&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="325" width="160" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="core_logger" value="&lt;b&gt;Logger&lt;/b&gt;&lt;br&gt;logger.py&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;日志记录&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="325" width="160" height="75" as="geometry"/>
+        </mxCell>
+
+        <!-- Module Layer -->
+        <mxCell id="mod_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9673a6;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="1080" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_label" value="&lt;b&gt;Modules 模块层&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#6a3d7a;" vertex="1" parent="1">
+          <mxGeometry x="70" y="445" width="150" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mod_discover" value="&lt;b&gt;Discover&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;设备自动发现&lt;br&gt;NVMe 控制器/命名空间&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="475" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_collector_nvme" value="&lt;b&gt;Collector NVMe&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;NVMe SMART/Identify&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="475" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_collector_smart" value="&lt;b&gt;Collector SMART&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;smartctl 数据采集&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="475" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_collector_pcie" value="&lt;b&gt;Collector PCIe&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;lspci 链路状态&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="475" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_fio_runner" value="&lt;b&gt;Fio Runner&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;安全 fio 执行&lt;br&gt;场景名生成&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="475" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_analyzer" value="&lt;b&gt;Analyzer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;回归分析&lt;br&gt;基线管理/趋势/Dashboard&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="475" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_reporter" value="&lt;b&gt;Reporter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;JSON/HTML 报告&lt;br&gt;Dashboard SVG 图表&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="475" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Parser Layer -->
+        <mxCell id="parse_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="600" width="1080" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="parse_label" value="&lt;b&gt;Parsers 解析层&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#8b3030;" vertex="1" parent="1">
+          <mxGeometry x="70" y="605" width="140" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="parse_nvme" value="&lt;b&gt;nvme_parser&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;smart-log / id-ctrl&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="635" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="parse_smartctl" value="&lt;b&gt;smartctl_parser&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;smartctl -a 输出解析&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="635" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="parse_lspci" value="&lt;b&gt;lspci_parser&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;lspci -vv 链路解析&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="635" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="parse_fio" value="&lt;b&gt;fio_parser&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;fio JSON 输出解析&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="635" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- External Tools -->
+        <mxCell id="ext_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#a0522d;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="730" width="1080" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_label" value="&lt;b&gt;外部系统工具 (Linux)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#a0522d;" vertex="1" parent="1">
+          <mxGeometry x="70" y="735" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext_nvme" value="nvme-cli" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_smartctl" value="smartctl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_lspci" value="lspci" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_lsblk" value="lsblk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_fio" value="fio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_sysfs" value="/sys/class/nvme" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5deb3;strokeColor=#a0522d;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="765" width="130" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Config Files -->
+        <mxCell id="cfg_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#696969;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="290" width="340" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="cfg_label" value="&lt;b&gt;配置文件 (configs/)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#444;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="295" width="200" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cfg_platform" value="&lt;b&gt;platform.yaml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;安全目录、命令白名单&lt;br&gt;超时设置、文件大小限制&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="325" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cfg_thresholds" value="&lt;b&gt;thresholds.yaml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;IOPS/带宽/延迟&lt;br&gt;告警/失败阈值&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="325" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cfg_cases" value="&lt;b&gt;cases/*.yaml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;fio_safe_perf&lt;br&gt;fio_multi_scenarios&lt;br&gt;info_collect / pcie_check&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="400" width="310" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Output -->
+        <mxCell id="out_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2d6e2d;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="530" width="340" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_label" value="&lt;b&gt;输出 (reports/)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#2d6e2d;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="535" width="150" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out_json" value="&lt;b&gt;JSON 报告&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;discover.json&lt;br&gt;info_collect.json&lt;br&gt;fio_safe_perf.json&lt;br&gt;baselines/*.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="565" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_html" value="&lt;b&gt;HTML 报告&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;discover.html&lt;br&gt;scenario_dashboard.html&lt;br&gt;dashboard_details/*.html&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="565" width="140" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_log" value="&lt;b&gt;logs/platform.log&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#888&quot; size=&quot;2&quot;&gt;运行日志&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="660" width="310" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Safety Shield Icon Area -->
+        <mxCell id="safety_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#cc0000;strokeWidth=3;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="770" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="safety_text" value="&lt;b&gt;🛡️ 安全边界&lt;/b&gt;&lt;br&gt;白名单目录 | 命令白名单 | 禁止裸设备写入 | 禁止 format/sanitize/fw-download" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#cc0000;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="770" width="340" height="60" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
