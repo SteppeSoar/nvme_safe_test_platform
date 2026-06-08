@@ -1,0 +1,5 @@
+name: pcie-check
+type: collect
+target_file: 0000:01:00.0
+commands:
+  - lspci

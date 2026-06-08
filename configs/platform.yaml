@@ -1,0 +1,20 @@
+safe_test_dirs:
+  - /var/tmp/nvme-safe-test
+  - /tmp/nvme-safe-test
+command_timeout_seconds: 30
+fio_timeout_seconds: 600
+max_test_file_size_mb: 4096
+command_whitelist:
+  - nvme
+  - smartctl
+  - lspci
+  - lsblk
+  - fio
+  - uname
+blocked_substrings:
+  - format
+  - sanitize
+  - fw-download
+  - fw-commit
+  - mkfs
+  - 'dd '

@@ -1,0 +1,24 @@
+name: fio-multi-scenarios
+type: run
+target_mountpoint: /tmp/nvme-safe-test
+scenarios:
+  -
+    scenario_name: randread_128k_qd8
+    fio:
+      filename: fio-randread.bin
+      size_mb: 1024
+      runtime_seconds: 30
+      rw: randread
+      bs: 128k
+      iodepth: 8
+      numjobs: 1
+  -
+    scenario_name: randwrite_4k_qd32
+    fio:
+      filename: fio-randwrite.bin
+      size_mb: 512
+      runtime_seconds: 20
+      rw: randwrite
+      bs: 4k
+      iodepth: 32
+      numjobs: 1

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVMe Safe Test Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    h1, h2 { margin-bottom: 8px; }
+    .meta { margin-bottom: 20px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .status-pass { color: #047857; }
+    .status-warn { color: #b45309; }
+    .status-fail { color: #b91c1c; }
+    .status-skipped { color: #4b5563; }
+    pre { background: #f9fafb; padding: 12px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>NVMe Safe Test Report</h1>
+  <div class="meta">
+    <div><strong>Generated:</strong> {{ summary.generated_at }}</div>
+    <div><strong>Hostname:</strong> {{ summary.hostname }}</div>
+    <div><strong>Platform:</strong> {{ summary.platform }}</div>
+    <div><strong>Mode:</strong> {{ summary.mode }}</div>
+  </div>
+
+  {% for result in summary.results %}
+  <div class="card">
+    <h2>{{ result.name }}</h2>
+    <div><strong>Kind:</strong> {{ result.kind }}</div>
+    <div><strong>Status:</strong> <span class="status-{{ result.status }}">{{ result.status }}</span></div>
+    <h3>Details</h3>
+    <pre>{{ result.details | tojson(indent=2) }}</pre>
+    <h3>Findings</h3>
+    <pre>{{ result.findings | tojson(indent=2) }}</pre>
+  </div>
+  {% endfor %}
+</body>
+</html>

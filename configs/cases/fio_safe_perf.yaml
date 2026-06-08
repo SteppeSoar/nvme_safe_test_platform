@@ -1,0 +1,12 @@
+name: fio-safe-perf
+type: run
+scenario_name: randread_128k_qd8
+target_mountpoint: /tmp/nvme-safe-test
+fio:
+  filename: fio-test.bin
+  size_mb: 1024
+  runtime_seconds: 30
+  rw: randread
+  bs: 128k
+  iodepth: 8
+  numjobs: 1

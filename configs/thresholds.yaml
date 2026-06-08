@@ -1,0 +1,14 @@
+iops_drop_pct_warn: 10
+iops_drop_pct_fail: 20
+bandwidth_drop_pct_warn: 10
+bandwidth_drop_pct_fail: 20
+latency_increase_pct_warn: 15
+latency_increase_pct_fail: 30
+nvme_temperature_warn_c: 70
+nvme_percentage_used_warn: 80
+nvme_media_errors_fail: 1
+nvme_error_log_entries_warn: 1
+smart_temperature_warn_c: 70
+smart_percentage_used_warn: 80
+smart_media_errors_fail: 1
+smart_error_log_entries_warn: 1

@@ -1,0 +1,7 @@
+name: info-collect
+type: collect
+auto_discover: true
+commands:
+  - nvme
+  - smartctl
+  - lspci
